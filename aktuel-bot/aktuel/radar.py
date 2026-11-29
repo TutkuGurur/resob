@@ -110,6 +110,31 @@ def find_basket_deals(cfg, recent: set[str], used_brands: set[str]) -> list:
     return picked
 
 
+def post_reel(cfg, d, rdir: Path, handle: str, today: date, ig, host, z, reel_autos: list, tg=None):
+    from . import reel_radar
+    path = reel_radar.build(d, _img(d.image_url), rdir / "radar_reel.mp4", handle, cfg.RADAR_KEYWORD,
+                            video.pick_track(cfg, today, 3))
+    if not path:
+        return
+    cap = reel_radar.caption(d, cfg.RADAR_KEYWORD, getattr(cfg, "AD_DISCLOSURE", ""))
+    post_id = ig.post_reel(host.upload(path, f"{rdir.name}_reel"), cap)
+    log.info("  Radar Reels paylaşıldı: %s", d.name[:50])
+    if z:
+        media_id = z.wait_platform_post_id(post_id, timeout=300)
+        if media_id:
+            mp = marketplace_style(d.best.marketplace)[0]
+            text = cfg.RADAR_DM_TEXT.format(name=d.name, price=tl(d.best.price), marketplace=mp)
+            aid = z.create_story_dm(ig.account_id, media_id, f"Radar Reels {today} {d.name}",
+                                    cfg.RADAR_DM_KEYWORDS, text, "Ürüne git", d.best.url,
+                                    trigger="comment", comment_replies=cfg.RADAR_REEL_COMMENT_REPLIES)
+            reel_autos.append({"id": aid, "date": today.isoformat(), "product": d.id})
+            log.info("  Reels yorum→DM otomasyonu kuruldu")
+        else:
+            log.warning("  Reels medya kimliği alınamadı; yorum otomasyonu kurulamadı")
+    if tg:
+        tg.text(f"🎬 <b>Radar Reels paylaşıldı</b>: {html.escape(d.name)} – {html.escape(tl(d.best.price))}")
+
+
 def run(cfg, state, today: date, out_dir: Path, handle: str, ig=None, host=None, tg=None) -> int:
     rs = state.data.setdefault("radar", {})
     autos = state.data.setdefault("radar_automations", [])
@@ -127,6 +152,19 @@ def run(cfg, state, today: date, out_dir: Path, handle: str, ig=None, host=None,
             else:
                 keep.append(a)
         autos[:] = keep
+
+    reel_autos = state.data.setdefault("radar_reel_automations", [])
+    if z and reel_autos:
+        keep = []
+        for a in reel_autos:
+            if a["date"] < (today - timedelta(days=cfg.RADAR_REEL_KEEP_DAYS)).isoformat():
+                try:
+                    z.delete_automation(a["id"])
+                except Exception as e:
+                    log.warning("  eski Reels otomasyonu silinemedi (%s): %s", a["id"], e)
+            else:
+                keep.append(a)
+        reel_autos[:] = keep
 
     cutoff = (today - timedelta(days=cfg.RADAR_NO_REPEAT_DAYS)).isoformat()
     recent = {pid for pid, d in rs.items() if d >= cutoff}
@@ -191,6 +229,16 @@ def run(cfg, state, today: date, out_dir: Path, handle: str, ig=None, host=None,
             continue
         rs[d.id] = today.isoformat()
         posted += 1
+
+    # Günün Fırsatı Reels'i: en iyi radar fırsatı (fiyat geçmişi olan) için
+    if ig and getattr(cfg, "RADAR_REEL", False) and hasattr(ig, "post_reel"):
+        top = next((d for d in deals if d.kind == "radar" and d.history and d.typical() and d.id in rs), None)
+        left = ig.quota_left() if hasattr(ig, "quota_left") else None
+        if top and (left is None or left >= 1):
+            try:
+                post_reel(cfg, top, rdir, handle, today, ig, host, z, reel_autos, tg)
+            except Exception as e:
+                log.error("  Radar Reels HATA: %s", e)
 
     if tg:
         body = "\n\n".join(html.escape(x) for x in lines)

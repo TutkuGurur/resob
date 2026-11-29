@@ -52,6 +52,11 @@ Sepette indirim / kupon kartları: akakce.com/sepette-indirimle-en-ucuz'dan "Nor
 kartları üretilir (her radar turunda 2 adet). Satıcının "normal fiyatı" geçmişe göre şişirilmişse elenir.
 DM'de kupon kodu da gönderilir.
 
+Günün Fırsatı Reels'i: her radar turunun en iyi fırsatı (fiyat geçmişi olan) için ~12 sn'lik müzikli Reels:
+dikkat çeken giriş ("225 günün en düşük fiyatı!") → çizilen fiyat grafiği → "Genelde X → Bugün Y" →
+"Linki almak için yorumlara RADAR yaz". Reels'e Zernio yorum→DM otomasyonu ve herkese açık kısa cevap
+("Linki DM'den gönderdim 📩") bağlanır; 14 gün sonra silinir (`RADAR_REEL*`). DM'lerde nazik takip çağrısı var.
+
 Affiliate onaylanınca `config.AFFILIATE` doldurulur, linkler otomatik dönüştürülür.
 Elle çalıştırma: Actions → mod `radar` (yerelde `python main.py --radar --dry-run`).
 
