@@ -129,8 +129,15 @@ RADAR_SCAN_PAGES = 8                # "fiyatı düşen ürünler" kaç sayfa tar
 RADAR_MAX_INSPECT = 60              # en fazla kaç ürün sayfası incelensin
 RADAR_NO_REPEAT_DAYS = 7            # aynı ürün 7 gün tekrar paylaşılmaz
 RADAR_MARKETPLACES = ["Trendyol", "Hepsiburada", "Amazon", "N11"]
+RADAR_MIN_LOW_DAYS = 30            # fiyat geçmişine göre en az 30 günün dibinde olmalı (%3 tolerans)
+RADAR_MIN_DROP_VS_TYPICAL = 8      # ve son 60 günün ortanca fiyatından en az %8 ucuz
+SEPET_PER_RUN = 2                  # her radar turunda kaç "sepette indirim / kupon" kartı
+SEPET_SCAN_PAGES = 2               # akakce.com/sepette-indirimle-en-ucuz kaç sayfa taransın
+SEPET_MAX_INSPECT = 25
 RADAR_KEYWORD = "RADAR"             # hikâyeye bu kelimeyi yazana link DM'den gider
 RADAR_DM_KEYWORDS = ["radar", "link", "lınk", "linki"]
+SEPET_DM_TEXT = ("🛒 Sepette indirimli ürünün linki: {name}\n💰 {price} – {marketplace}{code}\n"
+                 "Kampanya ve stoklar değişebilir, kaçırmadan bak! 👇")
 RADAR_DM_TEXT = ("🎯 İşte radardaki ürünün linki: {name}\n💰 {price} – {marketplace}\n"
                  "Fiyatlar anlık değişebilir, kaçırmadan bak! 👇")
 

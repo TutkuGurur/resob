@@ -44,6 +44,14 @@ Instagram API hikâyeye link çıkartması koyamadığı için her hikâyeye Zer
 cevap → DM" otomasyonu kurulur: hikâyeye RADAR (ya da "link") yazana ürünün linki DM'den gider.
 Ertesi gün süresi dolan hikâyelerin otomasyonları silinir. Telegram'a linkli özet gelir.
 
+Fiyat geçmişi: Akakçe'nin günlük fiyat verisi (yaklaşık 1 yıl) çözülür. Ürün, son 60 günün ortanca
+("genelde") fiyatından en az %8 ucuz ve en az 30 günün dibinde (%3 tolerans) değilse elenir. Radar kartında
+son 90 günün grafiği, "Genelde X TL → bugün Y TL" ve "Son N günün en düşük fiyatı" yer alır.
+
+Sepette indirim / kupon kartları: akakce.com/sepette-indirimle-en-ucuz'dan "Normalde X → KOD ile Y"
+kartları üretilir (her radar turunda 2 adet). Satıcının "normal fiyatı" geçmişe göre şişirilmişse elenir.
+DM'de kupon kodu da gönderilir.
+
 Affiliate onaylanınca `config.AFFILIATE` doldurulur, linkler otomatik dönüştürülür.
 Elle çalıştırma: Actions → mod `radar` (yerelde `python main.py --radar --dry-run`).
 
