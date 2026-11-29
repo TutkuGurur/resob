@@ -11,13 +11,15 @@ from __future__ import annotations
 import html as htmlmod
 import logging
 import re
+import statistics
 import time
 from dataclasses import dataclass, field
+from datetime import date, timedelta
 from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 
 from bs4 import BeautifulSoup
 
-from ..http import get_text
+from ..http import get, get_text
 from .akakce import BASE, _islands
 
 log = logging.getLogger("aktuel")
@@ -45,6 +47,27 @@ class Deal:
     offers: list[Offer] = field(default_factory=list)
     best: Offer | None = None
     note: str = ""        # Akakçe fiyat geçmişi notu
+    history: list = field(default_factory=list)   # [(date, en düşük fiyat)] günlük
+    original_price: float | None = None          # sepette indirim öncesi fiyat
+    coupon: str | None = None                    # kupon kodu (varsa)
+    campaign: str = ""                           # "Sepette %10 ↓" gibi
+    kind: str = "radar"                          # "radar" | "sepet"
+
+    # --- fiyat geçmişinden hesaplananlar ---------------------------------------
+    def typical(self, days: int = 60) -> float | None:
+        """Son N günün (bugün hariç) ortanca fiyatı: 'genelde' fiyat."""
+        past = [p for d, p in self.history[-days - 1:-1]]
+        return statistics.median(past) if len(past) >= 10 else None
+
+    def lowest_days(self, price: float, tol: float = 0.0) -> int:
+        """Bu fiyat son kaç günün en düşüğü (geçmişte daha ucuzu görülene kadar geriye sayar).
+        tol=0.03: fiyat geçmişteki en düşükten en fazla %3 yüksekse yine 'dipte' sayılır."""
+        n = 0
+        for d, p in reversed(self.history[:-1]):
+            if price > p * (1 + tol) + 0.01:
+                break
+            n += 1
+        return n
 
 
 def _price(text: str) -> float:
@@ -86,6 +109,12 @@ def inspect(deal: Deal, marketplaces: list[str]) -> Deal:
     page = get_text(deal.page_url)
     m = re.search(r'class="tool-tip[^"]*"><b>[^<]*</b><span>(.*?)</span>', page)
     deal.note = re.sub(r"<[^>]+>", "", m.group(1)) if m else ""
+    hist = re.search(r'id="priceTitle" data-u="([^"]+)"', page)
+    if hist:
+        try:
+            deal.history = fetch_history(hist.group(1))
+        except Exception as e:
+            log.warning("  fiyat geçmişi alınamadı: %s", e)
     og = re.search(r'<meta property="og:image" content="([^"]+)"', page)
     if og:  # büyük ürün resmi (listedeki küçük resim yerine)
         deal.image_url = og.group(1)
@@ -101,7 +130,21 @@ def inspect(deal: Deal, marketplaces: list[str]) -> Deal:
             offers.append(Offer(vd, float(pg.get("price") or 0), float(pg.get("shipPrice") or 0), redirect))
             if not deal.image_url and pg.get("imageUrl"):
                 deal.image_url = pg["imageUrl"]
+    for isl in _islands(page):
+        spot = isl.get("spotPg")
+        if isinstance(spot, dict) and spot.get("price"):
+            camp = spot.get("campaign") or {}
+            deal.campaign = camp.get("text") or ""
+            deal.coupon = camp.get("couponCode") or None
+            deal.original_price = float(spot["originalPrice"]) if spot.get("originalPrice") else None
+            f = (spot.get("params") or {}).get("f")
+            if f and deal.kind == "sepet":
+                red = htmlmod.unescape(f).replace("%2f", "/").replace("%3f", "?").replace("%3d", "=").replace("%26", "&")
+                deal.best = Offer(spot.get("vdName") or "", float(spot["price"]), float(spot.get("shipPrice") or 0), red)
+            break
     deal.offers = offers
+    if deal.kind == "sepet":
+        return deal
     allowed = [o for o in offers if o.price > 0 and any(mp.lower() in o.marketplace.lower() for mp in marketplaces)]
     if allowed:
         deal.best = min(allowed, key=lambda o: o.price + o.ship)
@@ -138,3 +181,56 @@ def resolve_link(offer: Offer) -> str | None:
         return None
     offer.url = clean_url(htmlmod.unescape(m.group(1)))
     return offer.url
+
+
+def decode_history(data: str, today: date | None = None) -> list:
+    """Akakçe grafik verisini [(tarih, fiyat TL)] listesine çevirir (son eleman bugün).
+    Biçim: fiyatlar kuruş*100, '.' bir önceki günün tekrarı, 'nK' K tekrar, 'vK' K boş gün."""
+    today = today or date.today()
+    data = re.sub(r"n(\d+)", lambda m: "." * int(m.group(1)), data)
+    data = re.sub(r"v(\d+)", lambda m: "," * int(m.group(1)), data)
+    data = data.replace("#", "")
+    parts = []
+    for item in data.split(","):
+        p = item.replace(".", "")
+        parts.append(",".join([p] * (1 + item.count("."))) if p else "")
+    vals = ",".join(parts).split(",")[::-1]
+    out = [(today - timedelta(days=i), int(v) / 100) for i, v in enumerate(vals) if v]
+    return out[::-1]
+
+
+def fetch_history(graph_url: str) -> list:
+    r = get(graph_url + ":s", headers={"Referer": BASE + "/"})
+    m = re.search(r"_PRGJ='([^']*)'", r.text)
+    return decode_history(m.group(1)) if m else []
+
+
+def is_real_deal_by_history(deal: Deal, price: float, min_low_days: int, min_drop: float) -> bool:
+    """Gerçek fırsat: fiyat en az N günün en düşüğü VE 'genelde' fiyatın en az %X altında."""
+    typ = deal.typical()
+    if not deal.history or typ is None:
+        return is_real_deal(deal)
+    return deal.lowest_days(price, 0.03) >= min_low_days and price <= typ * (1 - min_drop / 100)
+
+
+def list_basket_candidates(pages: int, sleep: float = 1.0) -> list[Deal]:
+    """akakce.com/sepette-indirimle-en-ucuz: sepette indirimli / kuponlu ürünler."""
+    out: dict[str, Deal] = {}
+    for pg in range(1, pages + 1):
+        try:
+            soup = BeautifulSoup(get_text(f"{BASE}/sepette-indirimle-en-ucuz/?p={pg}"), "html.parser")
+        except Exception as e:
+            log.warning("  sepet listesi sayfa %d alınamadı: %s", pg, e)
+            continue
+        for li in soup.select("li[data-pr]"):
+            a, h3 = li.find("a"), li.select_one("h3")
+            if not (a and h3) or li["data-pr"] in out:
+                continue
+            badge = li.select_one(".hpl_badge")
+            out[li["data-pr"]] = Deal(
+                id=li["data-pr"], name=h3.get_text(strip=True), brand=li.get("data-mk", ""),
+                drop_pct=0, page_url=BASE + a["href"], kind="sepet",
+                campaign=badge.get_text(" ", strip=True).replace("↓", "").strip() if badge else "",
+            )
+        time.sleep(sleep)
+    return list(out.values())
