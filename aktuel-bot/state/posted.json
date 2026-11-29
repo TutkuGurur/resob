@@ -366,6 +366,54 @@
     "6b0a9927751bfe3c7c008e3d"
    ],
    "at": "2026-11-28T09:04:44+00:00"
+  },
+  "bim:90d10f79-35f0-4193-a2c5-59c4654d6770": {
+   "market": "bim",
+   "title": "29 Kasım-28 Aralık",
+   "hash": 12080031255379896518,
+   "pages": 1,
+   "post_ids": [
+    "6b0ba38129506bf23115011b"
+   ],
+   "story_ids": [
+    "6b0ba38a020b3bdaa1917325"
+   ],
+   "x_ids": [
+    "6b0ba38fa0f47733be6eb7bc"
+   ],
+   "at": "2026-11-29T04:01:22+00:00"
+  },
+  "bim:1326dbda-6626-46ed-9277-661349bbc2e4": {
+   "market": "bim",
+   "title": "02 Aralık Çarşamba",
+   "hash": 10787472315514260941,
+   "pages": 1,
+   "post_ids": [
+    "6b0ba3946acb7464f3ffeef4"
+   ],
+   "story_ids": [
+    "6b0ba3a56acb7464f3ffef3b"
+   ],
+   "x_ids": [
+    "6b0ba3a99bb42b42db3c6379"
+   ],
+   "at": "2026-11-29T04:01:48+00:00"
+  },
+  "akakce:66443": {
+   "market": "a101",
+   "title": "İndirim Broşürü",
+   "hash": 2640990554371011726,
+   "pages": 1,
+   "post_ids": [
+    "6b0ba3ae75205cd0f97683e1"
+   ],
+   "story_ids": [
+    "6b0ba3bc29506bf2311501b9"
+   ],
+   "x_ids": [
+    "6b0ba3c029506bf2311501ce"
+   ],
+   "at": "2026-11-29T04:02:11+00:00"
   }
  },
  "telegram_chat_id": 1112270321,
@@ -486,7 +534,8 @@
   "2026-11-28": [
    "ogle",
    "aksam"
-  ]
+  ],
+  "2026-11-29": []
  },
  "compare_x": {
   "2026-11-27": true,
