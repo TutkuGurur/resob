@@ -104,13 +104,18 @@ class Zernio:
 
     # --- hikâyeye cevap -> DM otomasyonu --------------------------------------
     def create_story_dm(self, account_id: str, story_media_id: str, name: str, keywords: list[str],
-                        text: str, button_title: str, url: str) -> str:
+                        text: str, button_title: str, url: str, trigger: str = "story_reply",
+                        comment_replies: list[str] | None = None) -> str:
         body = {
             "profileId": self.profile_id(account_id), "accountId": account_id,
-            "name": name[:100], "trigger": "story_reply", "platformPostId": story_media_id,
+            "name": name[:100], "trigger": trigger, "platformPostId": story_media_id,
             "keywords": keywords, "matchMode": "contains", "dmMessage": text,
             "buttons": [{"type": "url", "title": button_title[:20], "url": url}],
         }
+        if comment_replies:  # yoruma herkese açık kısa cevap (görünür etkileşim)
+            body["commentReply"] = comment_replies[0]
+            if len(comment_replies) > 1:
+                body["commentReplyVariations"] = comment_replies[1:6]
         res = self._req("POST", "comment-automations", json=body)
         a = res.get("automation") or res.get("data") or res
         return a.get("_id") or a.get("id") or ""

@@ -132,8 +132,9 @@ def _short_tl(v: float) -> str:
     return f"{s} TL"
 
 
-def draw_chart(c: Image.Image, box, history, days: int = 90):
-    """Son N günün fiyat çizgisi; bugün kırmızı nokta, en düşük/en yüksek etiketli."""
+def draw_chart(c: Image.Image, box, history, days: int = 90, upto: float | None = None):
+    """Son N günün fiyat çizgisi; bugün kırmızı nokta, en düşük/en yüksek etiketli.
+    upto (0-1): animasyon için çizginin ne kadarının çizileceği (None = tamamı)."""
     x0, y0, x1, y1 = box
     d = ImageDraw.Draw(c)
     d.rounded_rectangle(box, 28, fill=PANEL)
@@ -157,14 +158,17 @@ def draw_chart(c: Image.Image, box, history, days: int = 90):
         d.line((left, yy, right, yy), fill=(40, 80, 90), width=2)
         d.text((left - 16, yy), _short_tl(v), font=f_lab, fill=MUTED, anchor="rm")
     line = [xy(i, p) for i, p in enumerate(prices)]
+    if upto is not None and upto < 1:
+        line = line[:max(2, int(len(line) * upto))]
     # alan dolgusu
-    poly = line + [(right, bottom), (left, bottom)]
+    poly = line + [(line[-1][0], bottom), (left, bottom)]
     fill = Image.new("RGBA", c.size, (0, 0, 0, 0))
     ImageDraw.Draw(fill).polygon(poly, fill=TEAL + (45,))
     c.paste(fill, (0, 0), fill)
     d.line(line, fill=TEAL, width=5, joint="curve")
     cx, cy = line[-1]
-    d.ellipse((cx - 13, cy - 13, cx + 13, cy + 13), fill=RED, outline=WHITE, width=4)
+    if upto is None or upto >= 1:
+        d.ellipse((cx - 13, cy - 13, cx + 13, cy + 13), fill=RED, outline=WHITE, width=4)
     d.text((left, bottom + 14), pts[0][0].strftime("%d.%m"), font=f_lab, fill=MUTED)
     d.text((right, bottom + 14), "Bugün", font=f_lab, fill=WHITE, anchor="ra")
 

@@ -134,12 +134,22 @@ RADAR_MIN_DROP_VS_TYPICAL = 8      # ve son 60 günün ortanca fiyatından en az
 SEPET_PER_RUN = 2                  # her radar turunda kaç "sepette indirim / kupon" kartı
 SEPET_SCAN_PAGES = 2               # akakce.com/sepette-indirimle-en-ucuz kaç sayfa taransın
 SEPET_MAX_INSPECT = 25
+RADAR_REEL = True                  # her radar turunun en iyi fırsatı için "Günün Fırsatı" Reels'i
+RADAR_REEL_KEEP_DAYS = 14          # Reels yorum→DM otomasyonu kaç gün açık kalsın
+RADAR_REEL_COMMENT_REPLIES = [     # yoruma herkese açık cevap (DM'e ek olarak)
+    "Linki DM'den gönderdim 📩",
+    "DM kutuna bak, link orada 📩",
+    "Gönderdim, DM'den kontrol et 🎯",
+    "Link DM'de seni bekliyor 📩",
+]
 RADAR_KEYWORD = "RADAR"             # hikâyeye bu kelimeyi yazana link DM'den gider
 RADAR_DM_KEYWORDS = ["radar", "link", "lınk", "linki"]
 SEPET_DM_TEXT = ("🛒 Sepette indirimli ürünün linki: {name}\n💰 {price} – {marketplace}{code}\n"
-                 "Kampanya ve stoklar değişebilir, kaçırmadan bak! 👇")
+                 "Kampanya ve stoklar değişebilir, kaçırmadan bak! 👇\n"
+                 "🔔 Her gün böyle fırsatlar için takip etmeyi unutma!")
 RADAR_DM_TEXT = ("🎯 İşte radardaki ürünün linki: {name}\n💰 {price} – {marketplace}\n"
-                 "Fiyatlar anlık değişebilir, kaçırmadan bak! 👇")
+                 "Fiyatlar anlık değişebilir, kaçırmadan bak! 👇\n"
+                 "🔔 Her gün böyle fırsatlar için takip etmeyi unutma!")
 
 # Affiliate: onay gelince doldur. Bot ürün linkini buna göre dönüştürür.
 #  "amazon": {"tag": "kodun-21"}                   -> amazon.com.tr/dp/ASIN?tag=kodun-21
