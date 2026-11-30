@@ -438,6 +438,23 @@
    "hash": 10787472315514260941,
    "skipped": "duplicate",
    "at": "2026-11-30T11:01:01+00:00"
+  },
+  "akakce:66500": {
+   "market": "sok",
+   "title": "Haftanın Fırsatları",
+   "hash": 1593062772061285698,
+   "pages": 10,
+   "post_ids": [
+    "6b0d8fd74e5779c1b1bb09a3"
+   ],
+   "story_ids": [
+    "6b0d903d1c9587cf5af9e5dc",
+    "6b0d9041fda56599f16c323a"
+   ],
+   "x_ids": [
+    "6b0d904ffda56599f16c32cf"
+   ],
+   "at": "2026-11-30T15:03:55+00:00"
   }
  },
  "telegram_chat_id": 1112270321,
