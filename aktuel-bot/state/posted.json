@@ -499,6 +499,20 @@
     "6b0e6d3bcd9041e92ce59a84"
    ],
    "at": "2026-12-01T06:46:23+00:00"
+  },
+  "akakce:66524": {
+   "market": "carrefoursa",
+   "title": "Yılbaşı",
+   "hash": 14748353776239676556,
+   "pages": 40,
+   "post_ids": [
+    "6b0ee145f2588069dad50e7b"
+   ],
+   "story_ids": [
+    "6b0ee17d0e54f5667dadcb25",
+    "6b0ee18024421b4a695bcbc0"
+   ],
+   "at": "2026-12-01T15:02:29+00:00"
   }
  },
  "telegram_chat_id": 1112270321,
