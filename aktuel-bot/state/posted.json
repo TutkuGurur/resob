@@ -520,6 +520,20 @@
    "hash": 7526105902112781639,
    "skipped": "duplicate",
    "at": "2026-12-02T06:04:57+00:00"
+  },
+  "akakce:66633": {
+   "market": "carrefoursa",
+   "title": "At Sepete",
+   "hash": 11012089064607246054,
+   "pages": 5,
+   "post_ids": [
+    "6b0ffa78b6486a0a693d6a2a"
+   ],
+   "story_ids": [
+    "6b0ffa98d6d22a5fabc49fae",
+    "6b0ffa9dd6d22a5fabc49fe1"
+   ],
+   "at": "2026-12-02T11:01:53+00:00"
   }
  },
  "telegram_chat_id": 1112270321,
