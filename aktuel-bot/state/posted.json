@@ -534,6 +534,20 @@
     "6b0ffa9dd6d22a5fabc49fe1"
    ],
    "at": "2026-12-02T11:01:53+00:00"
+  },
+  "akakce:66627": {
+   "market": "carrefoursa",
+   "title": "Manav İndirim Broşürü",
+   "hash": 1957761932234066127,
+   "pages": 3,
+   "post_ids": [
+    "6b1016980a65b3f67407d53d"
+   ],
+   "story_ids": [
+    "6b1016c722b3b14c14828f68",
+    "6b1016cc3b810b31267b4340"
+   ],
+   "at": "2026-12-02T13:02:08+00:00"
   }
  },
  "telegram_chat_id": 1112270321,
