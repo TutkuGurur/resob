@@ -548,6 +548,34 @@
     "6b1016cc3b810b31267b4340"
    ],
    "at": "2026-12-02T13:02:08+00:00"
+  },
+  "akakce:66463": {
+   "market": "migros",
+   "title": "Migroskop Broşürü",
+   "hash": 5446597095716081802,
+   "pages": 113,
+   "post_ids": [
+    "6b10e99cc93b4db8b67cc429"
+   ],
+   "story_ids": [
+    "6b10e9f8cc91e9b25d12b162",
+    "6b10e9fbc651277d279fd13a"
+   ],
+   "at": "2026-12-03T04:03:11+00:00"
+  },
+  "bim:6d487fa9-b101-4e34-a2ea-e23cdd337347": {
+   "market": "bim",
+   "title": "06 Aralık Pazar",
+   "hash": 14308765815425767048,
+   "pages": 5,
+   "post_ids": [
+    "6b10ea08cf345d2d10a3e0f2"
+   ],
+   "story_ids": [
+    "6b10ea3dcf345d2d10a3e1e5",
+    "6b10ea418309969b897f6a3f"
+   ],
+   "at": "2026-12-03T04:04:21+00:00"
   }
  },
  "telegram_chat_id": 1112270321,
@@ -786,7 +814,8 @@
   "2026-12-02": [
    "ogle",
    "aksam"
-  ]
+  ],
+  "2026-12-03": []
  },
  "compare_x": {
   "2026-11-27": true,
