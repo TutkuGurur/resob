@@ -617,6 +617,13 @@
    "hash": 8761355681500665494,
    "skipped": "duplicate",
    "at": "2026-12-03T08:02:34+00:00"
+  },
+  "bim:fc351b66-1db8-4a18-9c04-4bd141a75adf": {
+   "market": "bim",
+   "title": "01-31 Aralık",
+   "hash": 7526105902112781639,
+   "skipped": "duplicate",
+   "at": "2026-12-03T11:01:06+00:00"
   }
  },
  "telegram_chat_id": 1112270321,
