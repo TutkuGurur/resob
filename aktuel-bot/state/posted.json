@@ -624,6 +624,55 @@
    "hash": 7526105902112781639,
    "skipped": "duplicate",
    "at": "2026-12-03T11:01:06+00:00"
+  },
+  "akakce:66711": {
+   "market": "carrefoursa",
+   "title": "İndirim Broşürü",
+   "hash": 14745531364823577232,
+   "pages": 29,
+   "post_ids": [
+    "6b11682fdf49fcc15686b3e1"
+   ],
+   "story_ids": [
+    "6b1168679b5a58c62bcd7254",
+    "6b11686b5b1351164abd93bb"
+   ],
+   "at": "2026-12-03T13:02:39+00:00"
+  },
+  "bim:320086e9-4e0c-4864-a4ea-c04f24462423": {
+   "market": "bim",
+   "title": "01-31 Aralık",
+   "hash": 7526105902112781639,
+   "skipped": "duplicate",
+   "at": "2026-12-03T13:02:41+00:00"
+  },
+  "akakce:66740": {
+   "market": "sok",
+   "title": "Hafta Sonu Fırsatları",
+   "hash": 14605937446542284940,
+   "pages": 4,
+   "post_ids": [
+    "6b11687d9b5a58c62bcd72a5"
+   ],
+   "story_ids": [
+    "6b11689bfa1072cb57a591e9",
+    "6b11689eab32d95132415958"
+   ],
+   "at": "2026-12-03T13:03:31+00:00"
+  },
+  "akakce:66714": {
+   "market": "carrefoursa",
+   "title": "Gurme Broşürü",
+   "hash": 10097661980515293491,
+   "pages": 11,
+   "post_ids": [
+    "6b1168c17503c8f192d74bbf"
+   ],
+   "story_ids": [
+    "6b1168fc186d7167c7fed07c",
+    "6b116900f05acf2c7be28a75"
+   ],
+   "at": "2026-12-03T13:05:09+00:00"
   }
  },
  "telegram_chat_id": 1112270321,
