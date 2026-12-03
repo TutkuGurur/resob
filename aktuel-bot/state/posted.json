@@ -583,6 +583,40 @@
    "hash": 7526105902112781639,
    "skipped": "duplicate",
    "at": "2026-12-03T07:01:05+00:00"
+  },
+  "akakce:66702": {
+   "market": "a101",
+   "title": "Aldın Aldın Ekstra Broşürü",
+   "hash": 8693265099641099910,
+   "pages": 8,
+   "post_ids": [
+    "6b1121cb1def6df3f2f4ec7c"
+   ],
+   "story_ids": [
+    "6b1122010e230c6d1c5ee3c8",
+    "6b11220496aa9b234d7dfcee"
+   ],
+   "at": "2026-12-03T08:02:15+00:00"
+  },
+  "akakce:66703": {
+   "market": "a101",
+   "title": "Pati İndirim Broşürü",
+   "hash": 246056560888588582,
+   "pages": 1,
+   "post_ids": [
+    "6b11220a0e230c6d1c5ee3eb"
+   ],
+   "story_ids": [
+    "6b1122131340a986b0cdc278"
+   ],
+   "at": "2026-12-03T08:02:31+00:00"
+  },
+  "akakce:66704": {
+   "market": "a101",
+   "title": "Manav İndirim Broşürü",
+   "hash": 8761355681500665494,
+   "skipped": "duplicate",
+   "at": "2026-12-03T08:02:34+00:00"
   }
  },
  "telegram_chat_id": 1112270321,
