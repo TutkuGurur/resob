@@ -52,6 +52,7 @@ class Deal:
     coupon: str | None = None                    # kupon kodu (varsa)
     campaign: str = ""                           # "Sepette %10 ↓" gibi
     kind: str = "radar"                          # "radar" | "sepet"
+    category: str = ""                           # Akakçe kategori kısa adı (ör. "robot-supurge")
 
     # --- fiyat geçmişinden hesaplananlar ---------------------------------------
     def typical(self, days: int = 60) -> float | None:
@@ -97,11 +98,26 @@ def list_candidates(pages: int, min_drop: int, sleep: float = 1.0) -> list[Deal]
             src = img.get("src") if img else None
             out[li["data-pr"]] = Deal(
                 id=li["data-pr"], name=h3.get_text(strip=True), brand=li.get("data-mk", ""),
-                drop_pct=drop, page_url=BASE + a["href"],
+                drop_pct=drop, page_url=BASE + a["href"], category=a["href"].strip("/").split("/")[0],
                 image_url=("https:" + src) if src and src.startswith("//") else src,
             )
         time.sleep(sleep)
     return sorted(out.values(), key=lambda d: -d.drop_pct)
+
+
+def category_rank(category: str, priority: list[str], block: list[str]) -> int | None:
+    """Kitleye uygunluk: None = elenir, 0 = öncelikli (ev/market/bakım), 1 = diğer.
+    Eşleşme kelime bazlı ("oyun" "oyuncak"ı elemesin): kategori kelimesi anahtarla aynıysa,
+    6+ harfli anahtarla başlıyorsa ya da tireli anahtar kategoride geçiyorsa."""
+    c = category.lower()
+    words = c.split("-")
+
+    def hit(k: str) -> bool:
+        return ("-" in k and k in c) or any(w == k or (len(k) >= 6 and w.startswith(k)) for w in words)
+
+    if any(hit(k) for k in block):
+        return None
+    return 0 if any(hit(k) for k in priority) else 1
 
 
 def inspect(deal: Deal, marketplaces: list[str]) -> Deal:

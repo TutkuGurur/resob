@@ -44,6 +44,10 @@ Instagram API hikâyeye link çıkartması koyamadığı için her hikâyeye Zer
 cevap → DM" otomasyonu kurulur: hikâyeye RADAR (ya da "link") yazana ürünün linki DM'den gider.
 Ertesi gün süresi dolan hikâyelerin otomasyonları silinir. Telegram'a linkli özet gelir.
 
+Kategori: kitle market/ev alışverişi yaptığı için ev, mutfak, temizlik, bakım, bebek ve evcil hayvan
+ürünleri öne alınır; PC parçası, yazılım, oyun, hırdavat, bahçe gibi niş kategoriler hiç paylaşılmaz
+(`RADAR_CATEGORY_PRIORITY`, `RADAR_CATEGORY_BLOCK`; Akakçe kategori adına göre, kelime bazlı eşleşme).
+
 Fiyat geçmişi: Akakçe'nin günlük fiyat verisi (yaklaşık 1 yıl) çözülür. Ürün, son 60 günün ortanca
 ("genelde") fiyatından en az %8 ucuz ve en az 30 günün dibinde (%3 tolerans) değilse elenir. Radar kartında
 son 90 günün grafiği, "Genelde X TL → bugün Y TL" ve "Son N günün en düşük fiyatı" yer alır.
@@ -67,6 +71,11 @@ BİM, A101, ŞOK, Migros, CarrefourSA, Hakmar ve Tarım Kredi fiyatları alını
 En az 3 markette satılan, aralarında en az %15 ve 10 TL fark olan ürünlerden günde 5 tanesi seçilir
 (her ürün grubundan ve markadan en fazla 1, aynı ürün 14 gün tekrar edilmez).
 Kapak + ürün başına bir görsel (kaydırmalı gönderi) ve hikâyeler üretilir.
+
+Reels: günün ürünleri içinden TL farkı en büyük olan için ~8 sn'lik "Fiyat Düellosu" videosu
+(`COMPARE_REEL_STYLE = "duel"`): "X TL FARK!" girişi → market fiyat çubukları sayarak uzar → en ucuz
+yeşil yanar → "Sen nereden alıyorsun? Yoruma yaz!". Kısa ve döngüye uygun; eski 5 ürünlük uzun video
+için `"list"`.
 
 Bölge, ürün grupları ve eşikler `config.py`'deki `COMPARE_*` ayarlarında.
 Elle çalıştırma: `python main.py --compare` (Actions'ta mod: `karsilastirma`).

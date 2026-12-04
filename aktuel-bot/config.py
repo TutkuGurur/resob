@@ -107,6 +107,9 @@ COMPARE_RADIUS_KM = 5
 
 # Karşılaştırmayı Reels videosu olarak da paylaş.
 COMPARE_REEL = True
+# "duel": günün en büyük farkı olan tek ürün için ~8 sn'lik animasyonlu fiyat düellosu (önerilen;
+# kısa video tekrar izlenir, sonda "yoruma yaz" çağrısı var). "list": eski 5 ürünlük uzun video.
+COMPARE_REEL_STYLE = "duel"
 # Reels müziği: telifsiz bir mp3 dosyasının yolu (aktuel-bot klasörüne göre), ör. "assets/music/reel.mp3".
 # Boşsa video sessiz yayınlanır. Telifli müzik koyma: Instagram videoyu sessize alabilir ya da kaldırabilir.
 REEL_MUSIC = ""   # boşsa aşağıdaki 4 parça sırayla döner
@@ -129,6 +132,26 @@ RADAR_SCAN_PAGES = 8                # "fiyatı düşen ürünler" kaç sayfa tar
 RADAR_MAX_INSPECT = 60              # en fazla kaç ürün sayfası incelensin
 RADAR_NO_REPEAT_DAYS = 7            # aynı ürün 7 gün tekrar paylaşılmaz
 RADAR_MARKETPLACES = ["Trendyol", "Hepsiburada", "Amazon", "N11"]
+# Kategori: Akakçe kategori adında bu parçalar geçenler öne alınır (kitle: ev/market alışverişi)...
+RADAR_CATEGORY_PRIORITY = [
+    "supurge", "camasir", "bulasik", "buzdolabi", "firin", "fritoz", "airfryer", "kahve", "cay",
+    "tost", "blender", "mikser", "dograyici", "rondo", "kettle", "su-isitici", "utu", "tencere",
+    "tava", "mutfak", "yemek", "catal", "bicak", "saklama", "termos", "yag", "deterjan",
+    "temizlik", "yumusatici", "kagit", "bebek", "bez", "mama", "biberon", "oyuncak", "sampuan",
+    "sac", "krem", "parfum", "makyaj", "cilt", "yuz", "dis", "tiras", "epilasyon", "bakim",
+    "deodorant", "vitamin", "kedi", "kopek", "evcil", "nevresim", "havlu", "yastik", "yorgan",
+    "battaniye", "isitici", "vantilator", "klima", "nem", "hava-temizleyici", "su-aritma",
+    "televizyon", "cep-telefonu", "akilli-saat", "kulaklik", "ayakkabi", "mont", "canta",
+]
+# ... bunlar hiç paylaşılmaz (niş: PC parçası, yazılım, oyun, hırdavat, bahçe, balıkçılık).
+RADAR_CATEGORY_BLOCK = [
+    "ram", "ekran-karti", "islemci", "anakart", "bilgisayar-kasasi", "kasa-fani", "sogutucu",
+    "ssd", "harddisk", "hard-disk", "termal", "power-supply", "isletim-sistemi", "yazilim",
+    "antivirus", "oyun", "oyuncu", "ps5", "ps4", "playstation", "xbox", "nintendo", "mouse", "klavye",
+    "monitor", "router", "modem", "wifi", "switch", "kablo", "matkap", "lokma", "tornavida",
+    "testere", "taslama", "kompresor", "ufleme", "cim-bicme", "tirpan", "balik", "balikci", "olta",
+    "aku", "guc-kaynagi", "jenerator", "lastik", "jant", "motosiklet", "kamp", "disk",
+]
 RADAR_MIN_LOW_DAYS = 30            # fiyat geçmişine göre en az 30 günün dibinde olmalı (%3 tolerans)
 RADAR_MIN_DROP_VS_TYPICAL = 8      # ve son 60 günün ortanca fiyatından en az %8 ucuz
 SEPET_PER_RUN = 2                  # her radar turunda kaç "sepette indirim / kupon" kartı
