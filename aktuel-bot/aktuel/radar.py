@@ -47,7 +47,14 @@ def _img(url: str | None):
 
 def find_deals(cfg, recent: set[str]) -> list:
     cands = src.list_candidates(cfg.RADAR_SCAN_PAGES, cfg.RADAR_MIN_DROP)
-    log.info("[Radar] %d aday (en az %%%d düşüş)", len(cands), cfg.RADAR_MIN_DROP)
+    n0 = len(cands)
+    # Kitle market/ev alışverişi yapan 25-44 yaş: ev, mutfak, temizlik, bakım, bebek, evcil hayvan
+    # önce; bilgisayar parçası, yazılım, oyun, hırdavat gibi niş kategoriler elenir.
+    prio, block = getattr(cfg, "RADAR_CATEGORY_PRIORITY", []), getattr(cfg, "RADAR_CATEGORY_BLOCK", [])
+    ranked = [(r, d) for d in cands if (r := src.category_rank(d.category, prio, block)) is not None]
+    cands = [d for r, d in sorted(ranked, key=lambda x: (x[0], -x[1].drop_pct))]
+    log.info("[Radar] %d aday (en az %%%d düşüş), kategori filtresinden sonra %d",
+             n0, cfg.RADAR_MIN_DROP, len(cands))
     picked, inspected, used_brands = [], 0, set()
     for d in cands:
         if len(picked) >= cfg.RADAR_PER_RUN or inspected >= cfg.RADAR_MAX_INSPECT:
@@ -72,8 +79,8 @@ def find_deals(cfg, recent: set[str]) -> list:
         picked.append(d)
         if d.brand:
             used_brands.add(d.brand)
-        log.info("  🎯 %%%d %s | %s %s | %s", d.drop_pct, d.name[:50], d.best.marketplace,
-                 d.best.price, d.best.url)
+        log.info("  🎯 %%%d %s [%s] | %s %s | %s", d.drop_pct, d.name[:50], d.category,
+                 d.best.marketplace, d.best.price, d.best.url)
     log.info("[Radar] %d ürün incelendi, %d gerçek fırsat seçildi", inspected, len(picked))
     return picked
 

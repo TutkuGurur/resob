@@ -90,6 +90,24 @@ def x_text(products, today: date) -> str:
     return fit(lines, "#marketfiyatları #indirim")
 
 
+def build_reel(cfg, picked, imgs, today: date, handle: str, cdir: Path):
+    """Günün Reels'i: "duel" = tek ürünlük ~8 sn'lik fiyat düellosu (varsayılan),
+    "list" = eski 5 ürünlük uzun video. (video yolu, açıklama) döndürür."""
+    music = (Path(__file__).resolve().parent.parent / cfg.REEL_MUSIC if cfg.REEL_MUSIC
+             else video.pick_track(cfg, today, 0))
+    area = cfg.COMPARE_AREA_LABEL
+    if getattr(cfg, "COMPARE_REEL_STYLE", "duel") == "duel":
+        from . import reel_duel
+        p = reel_duel.pick(picked)
+        if p:
+            im = imgs[picked.index(p)]
+            path = reel_duel.build(p, im, today, area, handle, cdir / "reel.mp4", music)
+            return path, reel_duel.caption(p, area, getattr(cfg, "AD_DISCLOSURE", ""))
+    from . import reel
+    path = reel.build(picked, imgs, today, area, handle, cdir / "reel.mp4", music)
+    return path, build_caption(picked, today, cfg)
+
+
 def run_reel_only(cfg, state, today: date, out_dir: Path, handle: str, ig=None, host=None,
                   tg=None) -> int:
     """Bugün paylaşılmış karşılaştırmanın aynı ürünleriyle yalnızca Reels üretip paylaşır
@@ -109,16 +127,12 @@ def run_reel_only(cfg, state, today: date, out_dir: Path, handle: str, ig=None, 
     if len(picked) < 3:
         log.warning("[Reels] bugünün ürünleri bulunamadı (%d).", len(picked))
         return 1
-    from . import reel
     imgs = [_img(p.image_url) for p in picked]
     cdir = out_dir / f"reels_{today.isoformat()}"
     cdir.mkdir(parents=True, exist_ok=True)
-    music = (Path(__file__).resolve().parent.parent / cfg.REEL_MUSIC if cfg.REEL_MUSIC
-             else video.pick_track(cfg, today, 0))
-    path = reel.build(picked, imgs, today, cfg.COMPARE_AREA_LABEL, handle, cdir / "reel.mp4", music)
+    path, cap = build_reel(cfg, picked, imgs, today, handle, cdir)
     if not path:
         return 1
-    cap = build_caption(picked, today, cfg)
     if ig and hasattr(ig, "post_reel"):
         ig.post_reel(host.upload(path, f"{cdir.name}_reel"), cap)
         log.info("  Reels paylaşıldı")
@@ -167,13 +181,10 @@ def run(cfg, state, today: date, out_dir: Path, handle: str, ig=None, host=None,
                                         .convert("RGB"), cdir / f"story_{i:02d}.jpg"))
     cap = build_caption(picked, today, cfg)
     (cdir / "caption_1.txt").write_text(cap, encoding="utf-8")
-    reel_path = None
+    reel_path, reel_cap = None, cap
     if getattr(cfg, "COMPARE_REEL", False):
-        from . import reel
         try:
-            music = (Path(__file__).resolve().parent.parent / cfg.REEL_MUSIC if cfg.REEL_MUSIC
-                     else video.pick_track(cfg, today, 0))
-            reel_path = reel.build(picked, imgs, today, area, handle, cdir / "reel.mp4", music)
+            reel_path, reel_cap = build_reel(cfg, picked, imgs, today, handle, cdir)
         except Exception as e:
             log.error("  Reels üretilemedi: %s", e)
     log.info("  hazır: %s (%d gönderi görseli, %d hikâye)", cdir, len(posts), len(stories))
@@ -203,7 +214,7 @@ def run(cfg, state, today: date, out_dir: Path, handle: str, ig=None, host=None,
             ig.post_story(up(s))
         if reel_path and hasattr(ig, "post_reel"):
             try:
-                ig.post_reel(up(reel_path), cap)
+                ig.post_reel(up(reel_path), reel_cap)
                 log.info("  Reels paylaşıldı")
                 state.data.setdefault("compare_reels", {})[today.isoformat()] = True
             except Exception as e:
@@ -219,8 +230,9 @@ def run(cfg, state, today: date, out_dir: Path, handle: str, ig=None, host=None,
         tg.text(f"📱 <b>HİKÂYELER</b>: {len(stories)} görsel, sırayla paylaş.")
         tg.photos(stories)
         if reel_path:
-            tg.text("🎬 <b>REELS</b>: aşağıdaki videoyu Reels olarak paylaş (açıklama yukarıdaki ile aynı).")
+            tg.text("🎬 <b>REELS</b>: aşağıdaki videoyu Reels olarak paylaş.")
             tg.video(reel_path)
+            tg.copyable(reel_cap)
     if live:
         done[today.isoformat()] = [p.id for p in picked]
         # eski kayıtları temizle
