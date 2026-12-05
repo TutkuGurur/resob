@@ -768,6 +768,19 @@
     "6b138cbc4458e01e0d848581"
    ],
    "at": "2026-12-05T04:02:08+00:00"
+  },
+  "akakce:66908": {
+   "market": "a101",
+   "title": "İndirimli Ürünler",
+   "hash": 7866865890431760618,
+   "pages": 1,
+   "post_ids": [
+    "6b13b6ac1b03fbced3311fe5"
+   ],
+   "story_ids": [
+    "6b13b6b61b03fbced331201f"
+   ],
+   "at": "2026-12-05T07:01:14+00:00"
   }
  },
  "telegram_chat_id": 1112270321,
