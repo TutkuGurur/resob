@@ -821,6 +821,19 @@
     "6b1630079a70f4064d747ea0"
    ],
    "at": "2026-12-07T04:03:23+00:00"
+  },
+  "akakce:66931": {
+   "market": "sok",
+   "title": "Fırsat İndirim",
+   "hash": 10492950113157431165,
+   "pages": 1,
+   "post_ids": [
+    "6b1659b372f30bbf3bce6d3d"
+   ],
+   "story_ids": [
+    "6b1659bd9af82cbe962b04f2"
+   ],
+   "at": "2026-12-07T07:01:21+00:00"
   }
  },
  "telegram_chat_id": 1112270321,
