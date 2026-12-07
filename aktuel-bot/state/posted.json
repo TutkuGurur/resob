@@ -848,6 +848,20 @@
    "hash": 6751938032098249356,
    "skipped": "duplicate",
    "at": "2026-12-07T13:01:11+00:00"
+  },
+  "akakce:66992": {
+   "market": "sok",
+   "title": "Haftanın Fırsatları",
+   "hash": 14189954762342220262,
+   "pages": 7,
+   "post_ids": [
+    "6b16cb78c5ae1ec95f398351"
+   ],
+   "story_ids": [
+    "6b16cbbd8fc52471de97c04e",
+    "6b16cbc1b1b6a5c1bc8c0932"
+   ],
+   "at": "2026-12-07T15:07:49+00:00"
   }
  },
  "telegram_chat_id": 1112270321,
