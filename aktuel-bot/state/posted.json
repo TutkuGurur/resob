@@ -889,6 +889,47 @@
     "6b17d56825f172c9b1adc048"
    ],
    "at": "2026-12-08T10:01:16+00:00"
+  },
+  "akakce:67056": {
+   "market": "carrefoursa",
+   "title": "Manav İndirim Broşürü",
+   "hash": 14450472547869276294,
+   "pages": 3,
+   "post_ids": [
+    "6b17ff9583f70f36b1d9bf36"
+   ],
+   "story_ids": [
+    "6b17ffbd74f411744a5cfcf4",
+    "6b17ffc1d456d463a6992ee7"
+   ],
+   "at": "2026-12-08T13:01:57+00:00"
+  },
+  "akakce:67059": {
+   "market": "carrefoursa",
+   "title": "Fırsat İndirim",
+   "hash": 8606485983539520676,
+   "pages": 1,
+   "post_ids": [
+    "6b17ffd03c59001d54bea2d4"
+   ],
+   "story_ids": [
+    "6b17ffddbd2f19c73b4d3b23"
+   ],
+   "at": "2026-12-08T13:02:26+00:00"
+  },
+  "akakce:66988": {
+   "market": "migros",
+   "title": "5M Migroskop Broşürü",
+   "hash": 255072625264480266,
+   "pages": 113,
+   "post_ids": [
+    "6b17fff8b36fa0b2a15aaa2a"
+   ],
+   "story_ids": [
+    "6b1800632a3c660f2494c4b7",
+    "6b1800662a3c660f2494c4c6"
+   ],
+   "at": "2026-12-08T13:04:42+00:00"
   }
  },
  "telegram_chat_id": 1112270321,
