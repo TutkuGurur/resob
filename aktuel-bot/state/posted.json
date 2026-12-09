@@ -930,6 +930,20 @@
     "6b1800662a3c660f2494c4c6"
    ],
    "at": "2026-12-08T13:04:42+00:00"
+  },
+  "akakce:67108": {
+   "market": "sok",
+   "title": "Hafta Sonu Fırsatları",
+   "hash": 14282874626715586186,
+   "pages": 4,
+   "post_ids": [
+    "6b1926ea996edcfd2ebb1bb9"
+   ],
+   "story_ids": [
+    "6b19271d996edcfd2ebb1cb9",
+    "6b19272182377f9a7a9f6156"
+   ],
+   "at": "2026-12-09T10:02:14+00:00"
   }
  },
  "telegram_chat_id": 1112270321,
