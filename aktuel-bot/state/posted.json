@@ -958,6 +958,20 @@
     "6b196d566e20f45d6b0361d7"
    ],
    "at": "2026-12-09T15:01:47+00:00"
+  },
+  "akakce:67152": {
+   "market": "carrefoursa",
+   "title": "At Sepete",
+   "hash": 11165208288023644826,
+   "pages": 5,
+   "post_ids": [
+    "6b197b512177b7e0d9c7e123"
+   ],
+   "story_ids": [
+    "6b197b8ce55b8da7df386418",
+    "6b197b8f1c0863b6258f9bd6"
+   ],
+   "at": "2026-12-09T16:02:28+00:00"
   }
  },
  "telegram_chat_id": 1112270321,
