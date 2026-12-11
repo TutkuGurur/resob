@@ -1047,6 +1047,46 @@
    "hash": 7508244083405116329,
    "skipped": "duplicate",
    "at": "2026-12-11T07:01:04+00:00"
+  },
+  "akakce:67290": {
+   "market": "sok",
+   "title": "İnternete Özel",
+   "hash": 1959953635130152886,
+   "pages": 1,
+   "post_ids": [
+    "6b1c02202ee676f7f17ab9be"
+   ],
+   "story_ids": [
+    "6b1c022c90bc9a76efe0e5ac"
+   ],
+   "at": "2026-12-11T14:01:20+00:00"
+  },
+  "akakce:67291": {
+   "market": "sok",
+   "title": "İnternete Özel İndirim Broşürü",
+   "hash": 1966751431758069654,
+   "pages": 1,
+   "post_ids": [
+    "6b1c023387037c8f0dc097ba"
+   ],
+   "story_ids": [
+    "6b1c024390bc9a76efe0e61c"
+   ],
+   "at": "2026-12-11T14:01:43+00:00"
+  },
+  "akakce:67288": {
+   "market": "sok",
+   "title": "İndirim Broşürü",
+   "hash": 12295154812637056129,
+   "pages": 2,
+   "post_ids": [
+    "6b1c024d42e2e1219eff2e1d"
+   ],
+   "story_ids": [
+    "6b1c026242e2e1219eff2eb6",
+    "6b1c02657da2b200fe9168b0"
+   ],
+   "at": "2026-12-11T14:02:18+00:00"
   }
  },
  "telegram_chat_id": 1112270321,
