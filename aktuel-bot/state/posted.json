@@ -1100,6 +1100,20 @@
     "6b1c0f05b2af07df587510dd"
    ],
    "at": "2026-12-11T14:56:10+00:00"
+  },
+  "akakce:67315": {
+   "market": "a101",
+   "title": "Haftanın Yıldızları",
+   "hash": 9040146881235477262,
+   "pages": 4,
+   "post_ids": [
+    "6b1c1e4f11b6c35181fae584"
+   ],
+   "story_ids": [
+    "6b1c1e72e96523ce43108348",
+    "6b1c1e77c7e034dffb7246ec"
+   ],
+   "at": "2026-12-11T16:02:05+00:00"
   }
  },
  "telegram_chat_id": 1112270321,
