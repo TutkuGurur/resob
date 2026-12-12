@@ -1114,6 +1114,47 @@
     "6b1c1e77c7e034dffb7246ec"
    ],
    "at": "2026-12-11T16:02:05+00:00"
+  },
+  "bim:0f8d16f0-ba08-4571-bf47-40c3d6752b21": {
+   "market": "bim",
+   "title": "12-13 Aralık",
+   "hash": 7597909203551081815,
+   "pages": 1,
+   "post_ids": [
+    "6b1cc6f9df03a4caf1ec6dfb"
+   ],
+   "story_ids": [
+    "6b1cc70bf5e5ef233c15f6c4"
+   ],
+   "at": "2026-12-12T04:01:19+00:00"
+  },
+  "bim:96b53fa2-103f-4d57-8d60-f0ace88b0bd9": {
+   "market": "bim",
+   "title": "12-18 Aralık",
+   "hash": 7616196551256160681,
+   "pages": 2,
+   "post_ids": [
+    "6b1cc71436ea1d5f10a9272d"
+   ],
+   "story_ids": [
+    "6b1cc734bdd3707bd45d7369",
+    "6b1cc73878b41a120f37c571"
+   ],
+   "at": "2026-12-12T04:02:03+00:00"
+  },
+  "bim:7c6910ee-be62-4810-9a05-9c0abba28b75": {
+   "market": "bim",
+   "title": "12-14 Aralık",
+   "hash": 16839124563537406635,
+   "pages": 2,
+   "post_ids": [
+    "6b1cc73ffd4f1df13078c193"
+   ],
+   "story_ids": [
+    "6b1cc76078b41a120f37c63a",
+    "6b1cc764fd4f1df13078c226"
+   ],
+   "at": "2026-12-12T04:02:48+00:00"
   }
  },
  "telegram_chat_id": 1112270321,
@@ -1446,10 +1487,6 @@
   }
  ],
  "radar_slots": {
-  "2026-12-04": [
-   "ogle",
-   "aksam"
-  ],
   "2026-12-05": [
    "ogle",
    "aksam"
@@ -1477,7 +1514,8 @@
   "2026-12-11": [
    "ogle",
    "aksam"
-  ]
+  ],
+  "2026-12-12": []
  },
  "compare_x": {},
  "radar_reel_automations": [
