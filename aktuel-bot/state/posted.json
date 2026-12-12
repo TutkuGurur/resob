@@ -1155,6 +1155,20 @@
     "6b1cc764fd4f1df13078c226"
    ],
    "at": "2026-12-12T04:02:48+00:00"
+  },
+  "bim:6e3bce39-7a09-45f5-a11f-87bab464d4a3": {
+   "market": "bim",
+   "title": "15 Aralık Salı",
+   "hash": 6120820804391415466,
+   "pages": 4,
+   "post_ids": [
+    "6b1d61b5cb3e3e06abf255a5"
+   ],
+   "story_ids": [
+    "6b1d61ea5923ceecfb2be9f4",
+    "6b1d61ef3d3ed4a99b3f8dd5"
+   ],
+   "at": "2026-12-12T15:02:11+00:00"
   }
  },
  "telegram_chat_id": 1112270321,
