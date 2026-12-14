@@ -1210,6 +1210,32 @@
     "6b1f8882ea46ea9e20c71013"
    ],
    "at": "2026-12-14T06:11:57+00:00"
+  },
+  "akakce:67350": {
+   "market": "sok",
+   "title": "İnternete Özel",
+   "hash": 7159398698797710230,
+   "pages": 1,
+   "post_ids": [
+    "6b1fcc700d1869725703f9de"
+   ],
+   "story_ids": [
+    "6b1fcc80e5ad7a509926ea4e"
+   ],
+   "at": "2026-12-14T11:01:25+00:00"
+  },
+  "akakce:67373": {
+   "market": "sok",
+   "title": "Haftanın Fırsatları",
+   "hash": 16719108483289818483,
+   "pages": 1,
+   "post_ids": [
+    "6b1fcc8703175e007eb6b9c6"
+   ],
+   "story_ids": [
+    "6b1fcc9acdb36ff04c80de46"
+   ],
+   "at": "2026-12-14T11:01:51+00:00"
   }
  },
  "telegram_chat_id": 1112270321,
