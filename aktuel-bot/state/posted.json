@@ -1278,6 +1278,19 @@
     "6b20bba61d7f21623b0953b1"
    ],
    "at": "2026-12-15T04:01:47+00:00"
+  },
+  "akakce:67456": {
+   "market": "sok",
+   "title": "İnternete Özel",
+   "hash": 1975700569225115542,
+   "pages": 1,
+   "post_ids": [
+    "6b211df2da4168173b1f8ae9"
+   ],
+   "story_ids": [
+    "6b211dfda849fe69ba635b5c"
+   ],
+   "at": "2026-12-15T11:01:23+00:00"
   }
  },
  "telegram_chat_id": 1112270321,
