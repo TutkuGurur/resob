@@ -1318,6 +1318,20 @@
     "6b22556cc6aba7f08b16eed6"
    ],
    "at": "2026-12-16T09:10:08+00:00"
+  },
+  "bim:1a475d47-12f7-43ae-880a-10f4e41671b8": {
+   "market": "bim",
+   "title": "20 Aralık Pazar",
+   "hash": 5554709218253777572,
+   "pages": 3,
+   "post_ids": [
+    "6b235e86ee77505e998ea125"
+   ],
+   "story_ids": [
+    "6b235ea4a4564a5f2d5da215",
+    "6b235ea7dd41bd777b9738a7"
+   ],
+   "at": "2026-12-17T04:01:47+00:00"
   }
  },
  "telegram_chat_id": 1112270321,
@@ -1732,10 +1746,6 @@
   }
  ],
  "radar_slots": {
-  "2026-12-09": [
-   "ogle",
-   "aksam"
-  ],
   "2026-12-10": [
    "ogle",
    "aksam"
@@ -1763,7 +1773,8 @@
   "2026-12-16": [
    "ogle",
    "aksam"
-  ]
+  ],
+  "2026-12-17": []
  },
  "compare_x": {},
  "radar_reel_automations": [
