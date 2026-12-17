@@ -1393,41 +1393,13 @@
    "hash": 14745531433576969904,
    "pages": 46,
    "post_ids": [
-    "6b23f9472f7080f1157ed521"
+    "6b23fa31761914a567e03d68"
    ],
    "story_ids": [
-    "6b23f97d205c57f8372e24f4",
-    "6b23f9802f7080f1157ed585"
+    "6b23fa971410a64ba22e8e5e",
+    "6b23fa9b2cc860f767db7d25"
    ],
-   "at": "2026-12-17T15:02:29+00:00"
-  },
-  "akakce:67609": {
-   "market": "carrefoursa",
-   "title": "Yılbaşı",
-   "hash": 15898457215532697740,
-   "pages": 48,
-   "post_ids": [
-    "6b23f99ed0413df16ebeca5e"
-   ],
-   "story_ids": [
-    "6b23f9d62f7080f1157ed66d",
-    "6b23f9d9132208cd8ebf89e8"
-   ],
-   "at": "2026-12-17T15:04:01+00:00"
-  },
-  "akakce:67655": {
-   "market": "sok",
-   "title": "Hafta Sonu Fırsatları",
-   "hash": 14606460924674478730,
-   "pages": 2,
-   "post_ids": [
-    "6b23f9e72f7080f1157ed6b7"
-   ],
-   "story_ids": [
-    "6b23f9ff7be08122d7ef6705",
-    "6b23fa03132208cd8ebf8ac8"
-   ],
-   "at": "2026-12-17T15:04:39+00:00"
+   "at": "2026-12-17T15:07:11+00:00"
   }
  },
  "telegram_chat_id": 1112270321,
