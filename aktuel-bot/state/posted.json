@@ -1441,6 +1441,60 @@
     "6b2504d51cf94690ff68a1da"
    ],
    "at": "2026-12-18T10:03:05+00:00"
+  },
+  "bim:d6ebe063-ff3b-4aa9-804e-b90d799fe511": {
+   "market": "bim",
+   "title": "18 Aralık Cuma",
+   "hash": 11287934562180705669,
+   "pages": 4,
+   "post_ids": [
+    "6b252083ac5500144f2d3c39"
+   ],
+   "story_ids": [
+    "6b2520a9723cac2d70deccb3",
+    "6b2520addb3abea7ff387ee5"
+   ],
+   "at": "2026-12-18T12:01:54+00:00"
+  },
+  "akakce:67693": {
+   "market": "sok",
+   "title": "İndirimli Ürünler",
+   "hash": 6576220180028529590,
+   "pages": 1,
+   "post_ids": [
+    "6b2520b55f546f339f1b8477"
+   ],
+   "story_ids": [
+    "6b2520c578d9c5ac4a36d2f6"
+   ],
+   "at": "2026-12-18T12:02:18+00:00"
+  },
+  "akakce:67692": {
+   "market": "sok",
+   "title": "İndirim Broşürü",
+   "hash": 10106661236061877938,
+   "pages": 1,
+   "post_ids": [
+    "6b2520cedb3abea7ff387faa"
+   ],
+   "story_ids": [
+    "6b2520dd352c099d472780fc"
+   ],
+   "at": "2026-12-18T12:02:41+00:00"
+  },
+  "akakce:67609": {
+   "market": "carrefoursa",
+   "title": "Yılbaşı",
+   "hash": 15898457215532697740,
+   "pages": 48,
+   "post_ids": [
+    "6b2520ed3317c361d812fe9b"
+   ],
+   "story_ids": [
+    "6b252163723cac2d70dece82",
+    "6b252167352b0851ff3d6245"
+   ],
+   "at": "2026-12-18T12:04:59+00:00"
   }
  },
  "telegram_chat_id": 1112270321,
