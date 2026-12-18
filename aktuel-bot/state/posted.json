@@ -1495,6 +1495,34 @@
     "6b252167352b0851ff3d6245"
    ],
    "at": "2026-12-18T12:04:59+00:00"
+  },
+  "akakce:67776": {
+   "market": "a101",
+   "title": "Haftanın Yıldızları",
+   "hash": 8748637513306547750,
+   "pages": 3,
+   "post_ids": [
+    "6b2558d03b8a54c4ef66d8f6"
+   ],
+   "story_ids": [
+    "6b2558ecaa852c69d23d491a",
+    "6b2558f2df0515e04eda853e"
+   ],
+   "at": "2026-12-18T16:01:59+00:00"
+  },
+  "akakce:67611": {
+   "market": "carrefoursa",
+   "title": "At Sepete",
+   "hash": 11160883523041651306,
+   "pages": 5,
+   "post_ids": [
+    "6b255904207b96a7dee66889"
+   ],
+   "story_ids": [
+    "6b25593c72885a4d6fb88b7b",
+    "6b25593f72885a4d6fb88b93"
+   ],
+   "at": "2026-12-18T16:03:16+00:00"
   }
  },
  "telegram_chat_id": 1112270321,
