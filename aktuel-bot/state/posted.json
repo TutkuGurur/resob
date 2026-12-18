@@ -1400,6 +1400,47 @@
     "6b23fa9b2cc860f767db7d25"
    ],
    "at": "2026-12-17T15:07:11+00:00"
+  },
+  "bim:8adda896-a060-4383-950c-9922d4305d99": {
+   "market": "bim",
+   "title": "18-21 Aralık",
+   "hash": 5598702313738153821,
+   "pages": 4,
+   "post_ids": [
+    "6b25046efe85ea74aab15d09"
+   ],
+   "story_ids": [
+    "6b250491f67e991829ce3457",
+    "6b2504951cf94690ff68a177"
+   ],
+   "at": "2026-12-18T10:02:01+00:00"
+  },
+  "akakce:67676": {
+   "market": "sok",
+   "title": "İndirim Broşürü",
+   "hash": 14477026330185739174,
+   "pages": 1,
+   "post_ids": [
+    "6b25049cfd66954c69b40fb7"
+   ],
+   "story_ids": [
+    "6b2504ac954386966a034458"
+   ],
+   "at": "2026-12-18T10:02:24+00:00"
+  },
+  "akakce:67655": {
+   "market": "sok",
+   "title": "Hafta Sonu Fırsatları",
+   "hash": 14606460924674478730,
+   "pages": 2,
+   "post_ids": [
+    "6b2504b44bd67f6b5cb748e7"
+   ],
+   "story_ids": [
+    "6b2504d0adbf75774fd67046",
+    "6b2504d51cf94690ff68a1da"
+   ],
+   "at": "2026-12-18T10:03:05+00:00"
   }
  },
  "telegram_chat_id": 1112270321,
