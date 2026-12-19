@@ -1523,6 +1523,33 @@
     "6b25593f72885a4d6fb88b93"
    ],
    "at": "2026-12-18T16:03:16+00:00"
+  },
+  "bim:05d9bea2-d6d6-42cd-a7ab-dd1371e9d656": {
+   "market": "bim",
+   "title": "19-25 Aralık",
+   "hash": 16766995057299663447,
+   "pages": 1,
+   "post_ids": [
+    "6b26018d2d8b090169af359b"
+   ],
+   "story_ids": [
+    "6b26019ee3e9982335ee51ec"
+   ],
+   "at": "2026-12-19T04:01:38+00:00"
+  },
+  "bim:29aa0bbb-0627-480c-a37c-f809354a5024": {
+   "market": "bim",
+   "title": "22 Aralık Salı",
+   "hash": 1087503128264529236,
+   "pages": 4,
+   "post_ids": [
+    "6b2601a9c3cba414d6dd7f39"
+   ],
+   "story_ids": [
+    "6b2601d817b243111e7f1b3a",
+    "6b2601dd17b243111e7f1b49"
+   ],
+   "at": "2026-12-19T04:02:42+00:00"
   }
  },
  "telegram_chat_id": 1112270321,
@@ -1949,10 +1976,6 @@
   }
  ],
  "radar_slots": {
-  "2026-12-11": [
-   "ogle",
-   "aksam"
-  ],
   "2026-12-12": [
    "ogle",
    "aksam"
@@ -1980,7 +2003,8 @@
   "2026-12-18": [
    "ogle",
    "aksam"
-  ]
+  ],
+  "2026-12-19": []
  },
  "compare_x": {},
  "radar_reel_automations": [
