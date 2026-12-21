@@ -1589,6 +1589,20 @@
     "6b27530f75c77134cecf611d"
    ],
    "at": "2026-12-20T04:01:25+00:00"
+  },
+  "akakce:67781": {
+   "market": "a101",
+   "title": "Aldın Aldın",
+   "hash": 8429041761863651558,
+   "pages": 15,
+   "post_ids": [
+    "6b28a490f716f8f04c94acec"
+   ],
+   "story_ids": [
+    "6b28a4f83b1d77bc2c13e6ca",
+    "6b28a4fd25a829f12eebcfde"
+   ],
+   "at": "2026-12-21T04:03:13+00:00"
   }
  },
  "telegram_chat_id": 1112270321,
@@ -2046,10 +2060,6 @@
   }
  ],
  "radar_slots": {
-  "2026-12-13": [
-   "ogle",
-   "aksam"
-  ],
   "2026-12-14": [
    "ogle",
    "aksam"
@@ -2077,7 +2087,8 @@
   "2026-12-20": [
    "ogle",
    "aksam"
-  ]
+  ],
+  "2026-12-21": []
  },
  "compare_x": {},
  "radar_reel_automations": [
