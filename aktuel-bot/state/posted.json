@@ -1603,6 +1603,20 @@
     "6b28a4fd25a829f12eebcfde"
    ],
    "at": "2026-12-21T04:03:13+00:00"
+  },
+  "akakce:67852": {
+   "market": "sok",
+   "title": "Haftanın Fırsatları",
+   "hash": 14192230750511338194,
+   "pages": 6,
+   "post_ids": [
+    "6b294d5821916b853048f330"
+   ],
+   "story_ids": [
+    "6b294d9e960e967f8c6d2a74",
+    "6b294da36b2fd660242e136f"
+   ],
+   "at": "2026-12-21T16:02:48+00:00"
   }
  },
  "telegram_chat_id": 1112270321,
