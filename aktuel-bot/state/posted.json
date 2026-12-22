@@ -1631,6 +1631,20 @@
     "6b29f626b19b04c25aed0491"
    ],
    "at": "2026-12-22T04:01:46+00:00"
+  },
+  "akakce:67875": {
+   "market": "migros",
+   "title": "Migroskop Broşürü",
+   "hash": 236782245278576742,
+   "pages": 162,
+   "post_ids": [
+    "6b2a9ee13d27fe3615a0fc1c"
+   ],
+   "story_ids": [
+    "6b2a9f1a5e275bcfd6f6f916",
+    "6b2a9f1f3d27fe3615a0fca1"
+   ],
+   "at": "2026-12-22T16:02:44+00:00"
   }
  },
  "telegram_chat_id": 1112270321,
