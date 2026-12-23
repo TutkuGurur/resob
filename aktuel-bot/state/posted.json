@@ -1645,6 +1645,19 @@
     "6b2a9f1f3d27fe3615a0fca1"
    ],
    "at": "2026-12-22T16:02:44+00:00"
+  },
+  "akakce:67932": {
+   "market": "sok",
+   "title": "İndirim Broşürü",
+   "hash": 16719765941627955499,
+   "pages": 1,
+   "post_ids": [
+    "6b2b7fbfb1a95d740a88aca5"
+   ],
+   "story_ids": [
+    "6b2b7fcab1a95d740a88acd4"
+   ],
+   "at": "2026-12-23T08:01:17+00:00"
   }
  },
  "telegram_chat_id": 1112270321,
