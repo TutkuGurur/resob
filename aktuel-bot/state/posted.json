@@ -1658,6 +1658,41 @@
     "6b2b7fcab1a95d740a88acd4"
    ],
    "at": "2026-12-23T08:01:17+00:00"
+  },
+  "akakce:67954": {
+   "market": "carrefoursa",
+   "title": "At Sepete",
+   "hash": 11156450414031831750,
+   "pages": 5,
+   "post_ids": [
+    "6b2bc622e40575b22e9d4ef1"
+   ],
+   "story_ids": [
+    "6b2bc6493819bec77b03e381",
+    "6b2bc64f18e2371a66954589"
+   ],
+   "at": "2026-12-23T13:02:13+00:00"
+  },
+  "akakce:67877": {
+   "market": "migros",
+   "title": "5M Migroskop Broşürü",
+   "hash": 849271794600834150,
+   "skipped": "duplicate",
+   "at": "2026-12-23T13:02:25+00:00"
+  },
+  "akakce:67925": {
+   "market": "carrefoursa",
+   "title": "Manav İndirim Broşürü",
+   "hash": 4063559784486180966,
+   "pages": 3,
+   "post_ids": [
+    "6b2bc66aa2df22c3d4aab537"
+   ],
+   "story_ids": [
+    "6b2bc689e8774c91437e2718",
+    "6b2bc68d0b80b8f44f6f3ba7"
+   ],
+   "at": "2026-12-23T13:03:14+00:00"
   }
  },
  "telegram_chat_id": 1112270321,
