@@ -2314,10 +2314,6 @@
   }
  ],
  "radar_slots": {
-  "2026-12-17": [
-   "ogle",
-   "aksam"
-  ],
   "2026-12-18": [
    "ogle",
    "aksam"
@@ -2345,7 +2341,8 @@
   "2026-12-24": [
    "ogle",
    "aksam"
-  ]
+  ],
+  "2026-12-25": []
  },
  "compare_x": {},
  "radar_reel_automations": [
