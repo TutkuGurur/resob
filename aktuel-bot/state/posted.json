@@ -1788,6 +1788,20 @@
     "6b2d17beede027420c481eed"
    ],
    "at": "2026-12-24T13:01:55+00:00"
+  },
+  "bim:a9e35450-7120-472b-8964-a1d569982f5f": {
+   "market": "bim",
+   "title": "25-31 Aralık",
+   "hash": 7508246263823161643,
+   "pages": 4,
+   "post_ids": [
+    "6b2e14b2cb2cfb27bdbf90b2"
+   ],
+   "story_ids": [
+    "6b2e14e1cb2cfb27bdbf9161",
+    "6b2e14e66e6158a0ae43fc23"
+   ],
+   "at": "2026-12-25T07:02:02+00:00"
   }
  },
  "telegram_chat_id": 1112270321,
