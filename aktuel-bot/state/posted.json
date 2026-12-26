@@ -1904,6 +1904,13 @@
     "6b2f9e9035ff92da16a1035c"
    ],
    "at": "2026-12-26T11:01:41+00:00"
+  },
+  "akakce:68202": {
+   "market": "a101",
+   "title": "İndirimli Ürünler",
+   "hash": 8190645607131426062,
+   "skipped": "duplicate",
+   "at": "2026-12-26T12:01:02+00:00"
   }
  },
  "telegram_chat_id": 1112270321,
