@@ -2009,6 +2009,20 @@
     "6b34f2c87b77a4037ebda197"
    ],
    "at": "2026-12-30T12:02:21+00:00"
+  },
+  "akakce:68407": {
+   "market": "sok",
+   "title": "Hafta Sonu Fırsatları",
+   "hash": 9974749066294470036,
+   "pages": 4,
+   "post_ids": [
+    "6b350ebd6b9d4f8629cfc8de"
+   ],
+   "story_ids": [
+    "6b350ef033daf6af56e7baed",
+    "6b350ef43d749cd2d576b3c3"
+   ],
+   "at": "2026-12-30T14:02:32+00:00"
   }
  },
  "telegram_chat_id": 1112270321,
