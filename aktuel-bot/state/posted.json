@@ -2037,6 +2037,33 @@
     "6b35f0c85a852606b9df3be0"
    ],
    "at": "2026-12-31T06:06:05+00:00"
+  },
+  "akakce:68427": {
+   "market": "a101",
+   "title": "Aldın Aldın Ekstra Broşürü",
+   "hash": 8469202101968889510,
+   "pages": 8,
+   "post_ids": [
+    "6b3627f3c459049c450c7275"
+   ],
+   "story_ids": [
+    "6b3628201c32cee46db6ac8d",
+    "6b362823c5601cd624c7f4cd"
+   ],
+   "at": "2026-12-31T10:02:16+00:00"
+  },
+  "akakce:68429": {
+   "market": "a101",
+   "title": "Pati İndirim Broşürü",
+   "hash": 16658732232469689386,
+   "pages": 1,
+   "post_ids": [
+    "6b36282a1c32cee46db6aca8"
+   ],
+   "story_ids": [
+    "6b3628381c32cee46db6acce"
+   ],
+   "at": "2026-12-31T10:02:36+00:00"
   }
  },
  "telegram_chat_id": 1112270321,
