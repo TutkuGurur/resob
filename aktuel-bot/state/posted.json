@@ -2119,6 +2119,46 @@
     "6b3876d4a08d182d75a452d5"
    ],
    "at": "2027-01-02T04:02:32+00:00"
+  },
+  "akakce:68480": {
+   "market": "a101",
+   "title": "Haftanın Yıldızları",
+   "hash": 7019241778722190622,
+   "pages": 4,
+   "post_ids": [
+    "6b38d95a1fd76d00e2456c9e"
+   ],
+   "story_ids": [
+    "6b38d98e33e64ebc8ccf23c5",
+    "6b38d9927accb4a43d6fed49"
+   ],
+   "at": "2027-01-02T11:03:51+00:00"
+  },
+  "akakce:68481": {
+   "market": "a101",
+   "title": "İndirim Broşürü",
+   "hash": 8058860342389958278,
+   "pages": 1,
+   "post_ids": [
+    "6b38d99a58b6a1ec5e339936"
+   ],
+   "story_ids": [
+    "6b38d9a47accb4a43d6fed6e"
+   ],
+   "at": "2027-01-02T11:04:08+00:00"
+  },
+  "akakce:68482": {
+   "market": "sok",
+   "title": "İndirim Broşürü",
+   "hash": 10108349947539796628,
+   "pages": 1,
+   "post_ids": [
+    "6b38d9ab7accb4a43d6fed97"
+   ],
+   "story_ids": [
+    "6b38d9b8ae06a073cc798984"
+   ],
+   "at": "2027-01-02T11:04:28+00:00"
   }
  },
  "telegram_chat_id": 1112270321,
